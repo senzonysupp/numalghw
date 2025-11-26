@@ -123,20 +123,20 @@ print("Максимальное отклонение:", np.max(np.abs(distances_
 
 from numba import jit
 
-# i) Предвыделение и цикл
+#  Предвыделение и цикл
 def hofstadter_prealloc(n):
     a = np.zeros(n+1, dtype=np.int64)
     a[1], a[2] = 1, 1
     for i in range(3, n+1):
         a[i] = a[a[i-1]] + a[i - a[i-1]]
     return a
-# ii) Списки Python и преобразование
+# Списки Python и преобразование
 def hofstadter_list(n):
     a = [0, 1, 1]
     for i in range(3, n+1):
         a.append(a[a[i-1]] + a[i - a[i-1]])
     return np.array(a)
-# iii) JIT-компиляция
+#  JIT-компиляция
 @jit(nopython=True)
 def hofstadter_jit(n):
     a = np.zeros(n+1, dtype=np.int64)
